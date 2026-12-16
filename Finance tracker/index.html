@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="A simple, private finance tracker for your everyday spending.">
+  <title>Daily — Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daily home">
+        <span class="brand-mark" aria-hidden="true">d.</span>
+        <span>daily<span class="brand-period">.</span></span>
+      </a>
+      <span class="privacy-note">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 4v3.7c0 3.2 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.6 5.5-6.8V4L8 1.5Zm0 2 3.5 1.6v2.6c0 2.2-1.4 4.2-3.5 5-.9-.4-1.7-1-2.3-1.8L10 6.6 8.9 5.5 5 9.4c-.3-.7-.5-1.4-.5-2.2V5.1L8 3.5Z"/></svg>
+        Saved on this device
+      </span>
+    </header>
+
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+        <h1 id="welcome-title">A little more in <span>control.</span></h1>
+        <p class="welcome-copy">A calm place to keep an eye on your everyday money.</p>
+      </div>
+      <button class="add-button" id="open-dialog" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        <span>Add transaction</span>
+      </button>
+    </section>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="dashboard" aria-label="Monthly overview">
+      <article class="balance-card">
+        <div class="balance-topline">
+          <label class="month-control" for="month-select">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M6.5 3v4M13.5 3v4M3 9h14"/></svg>
+            <select id="month-select" aria-label="Choose a month"></select>
+            <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </label>
+          <span class="balance-label">MONTHLY BALANCE</span>
+        </div>
+        <p class="balance-amount" id="balance-amount" aria-live="polite">₹0</p>
+        <p class="balance-caption" id="balance-caption">What’s left after this month’s spending</p>
+        <div class="balance-divider"></div>
+        <div class="summary-row">
+          <div class="summary-item">
+            <span class="summary-icon income-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 15V5m-4 4 4-4 4 4"/></svg>
+            </span>
+            <div><span class="summary-label">Income</span><strong id="income-total">₹0</strong></div>
+          </div>
+          <div class="summary-item">
+            <span class="summary-icon expense-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="M10 5v10m4-4-4 4-4-4"/></svg>
+            </span>
+            <div><span class="summary-label">Spent</span><strong id="expense-total">₹0</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="spending-card" aria-labelledby="spending-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2 id="spending-title">Spending by category</h2>
+          </div>
+          <span class="card-heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M3 15V9m5 6V5m5 10v-4m5 4V3"/></svg>
+          </span>
+        </div>
+        <div class="category-list" id="category-list">
+          <p class="empty-categories">Your category breakdown will show up here.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="transactions-section" aria-labelledby="transactions-title">
+      <div class="transactions-heading">
+        <div>
+          <p class="eyebrow">YOUR ACTIVITY</p>
+          <h2 id="transactions-title">Transactions <span class="transaction-count" id="transaction-count">0</span></h2>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter transactions">
+          <button class="filter-button is-active" data-filter="all" type="button" aria-pressed="true">All</button>
+          <button class="filter-button" data-filter="income" type="button" aria-pressed="false">Income</button>
+          <button class="filter-button" data-filter="expense" type="button" aria-pressed="false">Expenses</button>
+        </div>
+      </div>
+      <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer-note">Your finances stay yours. Nothing leaves this device.</footer>
+  </main>
+
+  <dialog class="transaction-dialog" id="transaction-dialog" aria-labelledby="dialog-title">
+    <form id="transaction-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">A QUICK NOTE</p>
+          <h2 id="dialog-title">Add a transaction</h2>
+        </div>
+        <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <label class="field-label" for="description">What was it for?</label>
+      <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Weekly groceries" required autocomplete="off">
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="amount">Amount (₹)</label>
+          <input id="amount" name="amount" type="number" min="0.01" max="1000000000" step="0.01" placeholder="0.00" required inputmode="decimal">
+        </div>
+        <div>
+          <label class="field-label" for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+      </div>
+      <fieldset class="type-fieldset">
+        <legend class="field-label">Type</legend>
+        <div class="type-options">
+          <label class="type-option"><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+          <label class="type-option"><input type="radio" name="type" value="income"><span>Income</span></label>
+        </div>
+      </fieldset>
+      <label class="field-label" for="category">Category</label>
+      <select class="category-select" id="category" name="category"></select>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="submit-button" type="submit">Save transaction</button>
+      <p class="storage-hint">Saved privately in this browser on this device.</p>
+    </form>
+  </dialog>
+</body>
+</html>

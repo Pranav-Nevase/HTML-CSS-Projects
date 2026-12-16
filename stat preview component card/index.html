@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats preview card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lexend+Deca&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[hsl(233,47%,7%)] font-['Inter'] text-white antialiased">
+    <main class="flex min-h-screen items-center justify-center px-6 py-20">
+        <article class="grid w-full max-w-[1110px] overflow-hidden rounded-lg bg-[hsl(244,38%,16%)] md:grid-cols-2">
+            <section class="order-2 px-8 py-10 text-center md:order-1 md:px-16 md:py-16 md:text-left">
+                <h1 class="text-[28px] font-bold leading-[1.14] md:text-[36px]">
+                    Get <span class="text-[hsl(277,64%,61%)]">insights</span> that help your business grow.
+                </h1>
+
+                <p class="mx-auto mt-6 max-w-[370px] text-[15px] leading-[1.7] text-white/60 md:mx-0">
+                    Discover the benefits of data analytics and make better decisions regarding revenue, customer
+                    experience, and overall efficiency.
+                </p>
+
+                <dl class="mt-10 grid gap-7 md:mt-16 md:grid-cols-3 md:gap-4">
+                    <div>
+                        <dd class="mb-2 text-2xl font-bold">10K+</dd>
+                        <dt class="font-['Lexend_Deca'] text-xs uppercase tracking-[0.12em] text-white/60">Companies</dt>
+                    </div>
+                    <div>
+                        <dd class="mb-2 text-2xl font-bold">314</dd>
+                        <dt class="font-['Lexend_Deca'] text-xs uppercase tracking-[0.12em] text-white/60">Templates</dt>
+                    </div>
+                    <div>
+                        <dd class="mb-2 text-2xl font-bold">12M+</dd>
+                        <dt class="font-['Lexend_Deca'] text-xs uppercase tracking-[0.12em] text-white/60">Queries</dt>
+                    </div>
+                </dl>
+            </section>
+
+            <div class="order-1 h-[240px] bg-[hsl(277,64%,61%)] md:order-2 md:h-auto">
+                <img
+                    class="h-full w-full object-cover mix-blend-multiply opacity-75"
+                    src="https://raw.githubusercontent.com/frontendmentorio/stats-preview-card-component/main/images/image-header-desktop.jpg"
+                    alt=""
+                >
+            </div>
+        </article>
+    </main>
+</body>
+</html>
