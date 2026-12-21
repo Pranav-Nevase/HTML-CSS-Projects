@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Pricing Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center">
+
+    <main class="w-full max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+        <section aria-labelledby="pricing-heading">
+
+            <header class="mb-10 flex flex-col items-center text-center">
+                <h1 id="pricing-heading" class="mb-2 text-3xl font-bold sm:text-4xl lg:text-5xl">
+                    Simple, transparent pricing
+                </h1>
+                <p class="text-gray-500">
+                    Choose the plan that fits your team. Upgrade or cancel anytime.
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+                <article class="flex min-w-0 flex-col rounded-lg border-2 border-gray-300 p-6">
+                    <h2 class="text-2xl">Starter</h2>
+                    <p class="mb-4 text-4xl">
+                        <span class="text-5xl font-bold">$0</span>/month
+                    </p>
+
+                    <ul class="mb-4 space-y-1 break-words text-gray-500">
+                        <li>Up to 3 active projects</li>
+                        <li>Basic analytics dashboard</li>
+                        <li>Community forum support</li>
+                    </ul>
+
+                    <button class="mt-auto rounded-xl border-2 border-gray-300 px-8 py-2">
+                        Get Started
+                    </button>
+                </article>
+
+                <article class="relative flex min-w-0 flex-col rounded-lg border-2 border-blue-600 p-6">
+                    <p class="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-blue-700 px-2 text-white">
+                        Most Popular
+                    </p>
+
+                    <h2 class="text-2xl">Pro</h2>
+                    <p class="mb-4 text-4xl">
+                        <span class="text-5xl font-bold">$29</span>/month
+                    </p>
+
+                    <ul class="mb-4 space-y-1 break-words text-gray-500">
+                        <li>Unlimited active projects</li>
+                        <li>Advanced team analytics</li>
+                        <li>Custom domains and SSL</li>
+                        <li>Priority email support</li>
+                        <li>Automated daily backups</li>
+                    </ul>
+
+                    <button class="mt-auto rounded-xl border-2 border-blue-600 bg-blue-600 px-8 py-2 text-white">
+                        Start Free Trial
+                    </button>
+                </article>
+
+                <article class="flex min-w-0 flex-col rounded-lg border-2 border-gray-300 p-6 md:col-span-2 lg:col-span-1">
+                    <h2 class="text-2xl">Enterprise</h2>
+                    <p class="mb-4 text-5xl font-bold">Custom</p>
+
+                    <ul class="mb-4 space-y-1 break-words text-gray-500">
+                        <li>SSO and SAML authentication</li>
+                        <li>Dedicated account manager</li>
+                        <li>Custom SLA and uptime guarantee</li>
+                        <li>Role-based access controls</li>
+                    </ul>
+
+                    <button class="mt-auto rounded-xl border-2 border-gray-300 px-8 py-2">
+                        Contact Sales
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+    </main>
+
+</body>
+
+</html>
