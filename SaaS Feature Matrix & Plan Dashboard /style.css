@@ -1,0 +1,102 @@
+:root {
+    --color-border:lightblue ;
+
+}
+
+
+
+
+
+
+main {
+    padding: 16px;
+    width: 100%;
+    max-width: 1152px;
+    margin-inline: auto;
+    box-sizing: border-box;
+
+}
+
+
+.section {
+    gap: 4px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+button{
+    border: 2px solid grey;
+    border-radius: 6px;
+}
+
+
+.imp{
+    display: grid;
+    gap: 8px;
+}
+
+
+.plan-card {
+    border: 2px solid grey;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+
+
+.plan-card ul {
+    list-style: none;
+    padding: 0%;
+}
+
+.plan-card:hover{
+    border: 2px solid var(--color-border);
+}
+
+.plan-card button:hover{
+    background-color: lightblue;
+    border: 2px solid var(--color-border);
+}
+
+
+.plan-card-enterprise a{
+    display: flex;
+    justify-content: center;
+    color: black;
+}
+
+
+
+
+/* Tablet */
+
+
+@media (min-width:768px){
+    main{
+        padding: 24px;
+    }
+
+
+}
+
+/* desktop */
+
+
+@media (min-width:1024px){
+    .imp{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+    }
+    
+
+    .plan-card-pro:hover{
+        box-shadow: 0 0 10px blue;
+          transform: scale(1.01);
+
+    }
+
+}
